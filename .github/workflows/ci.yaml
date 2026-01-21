@@ -1,0 +1,31 @@
+name: Verify Apache
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  EC2_PUBLIC_IP: ''
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Apache is running
+        run: |
+          echo "Checking http://${{ env.EC2_PUBLIC_IP }}"
+          
+          response=$(curl -s -o /dev/null -w "%{http_code}" http://${{ vars.EC2_PUBLIC_IP }} --max-time 10)
+          
+          if [ "$response" = "200" ]; then
+            echo "Success! Apache returned HTTP 200"
+          else
+            echo "Failed - got HTTP $response"
+            exit 1
+          fi
+
+      - name: Show page content
+        run: |
+          echo "Page content:"
+          curl -s http://${{ vars.EC2_PUBLIC_IP }} | head -20
