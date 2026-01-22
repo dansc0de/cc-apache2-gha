@@ -16,7 +16,7 @@ jobs:
         run: |
           echo "Checking http://3.227.208.44"
           
-          response=$(curl -s -o /dev/null -w "%{http_code}" http://${{ vars.EC2_PUBLIC_IP }} --max-time 10)
+          response=$(curl -s -o /dev/null -w "%{http_code}" http://3.227.208.44 --max-time 10)
           
           if [ "$response" = "200" ]; then
             echo "Success! Apache returned HTTP 200"
