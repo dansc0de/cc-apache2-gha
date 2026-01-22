@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 env:
-  EC2_PUBLIC_IP: ''
+  EC2_PUBLIC_IP: '3.227.208.44'
 
 jobs:
   verify:
